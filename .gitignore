@@ -106,3 +106,5 @@ _archive/
 # image16
 # acquisition_*.log
 # run.log
+# Local venv backups
+.venv*/

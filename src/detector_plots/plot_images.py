@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 #  Copyright (C) 2026
 #  Smithsonian Astrophysical Observatory, Cambridge, MA, USA
 #  For conditions of distribution and use, see copyright notice in "copyright"
@@ -29,7 +28,6 @@ from typing import Any
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .plot_generator import PlotGenerator
 from .helpers import (
     __version__,  # noqa: F401 — re-exported as package version
     _build_subtitle,
@@ -39,6 +37,7 @@ from .helpers import (
     _parse_plot_kwargs,
     _warn_unused_kwargs,
 )
+from .plot_generator import PlotGenerator
 
 logger = logging.getLogger(__name__)
 

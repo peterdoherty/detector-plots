@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 #  Copyright (C) 2026
 #  Smithsonian Astrophysical Observatory, Cambridge, MA, USA
 #  For conditions of distribution and use, see copyright notice in "copyright"
@@ -16,7 +15,6 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 from typing import Any
-
 
 logger = logging.getLogger(__name__)
 

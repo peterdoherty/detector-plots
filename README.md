@@ -85,7 +85,7 @@ Every recipe accepts these layout options through `**kwargs`:
 
 Many recipes also take `header_info` (a dict with `instrument`, `detector`,
 `date_obs`, `mode`) and `hdu`, which are used to build a subtitle.
-Unrecognized keywords are logged as warnings.
+Unrecognized keywords are ignored and logged at DEBUG level.
 
 ## Custom plots with `PlotGenerator`
 

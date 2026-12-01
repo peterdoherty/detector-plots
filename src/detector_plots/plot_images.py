@@ -960,6 +960,7 @@ def plot_column_means(
     data: np.ndarray,
     title: str,
     output_path: str,
+    **kwargs: Any,
 ) -> None:
     """
     Plot the per-column mean for a 2-D pixel array.
@@ -972,6 +973,9 @@ def plot_column_means(
         Plot title.
     output_path : str
         Destination file path.
+    **kwargs
+        Layout keywords forwarded to
+        :func:`._helpers._parse_plot_kwargs`.
 
     Raises
     ------
@@ -990,6 +994,11 @@ def plot_column_means(
         f"StdDev: {np.std(col_means):.2f}"
     )
 
+    figure, axes_extra, legend, grid, colorbar, overwrite, show, remaining = (
+        _parse_plot_kwargs(kwargs)
+    )
+    _warn_unused_kwargs(remaining, "plot_column_means")
+
     datasets: list[dict[str, Any]] = [
         {
             "type":      "line",
@@ -1007,7 +1016,14 @@ def plot_column_means(
             "title":  title,
             "xlabel": "Column Index",
             "ylabel": "Mean Pixel Value",
+            **axes_extra,
         },
+        figure=figure or None,
+        legend=legend or None,
+        grid=grid or None,
+        colorbar=colorbar or None,
+        overwrite=overwrite,
+        show=show,
         text_boxes=_make_text_boxes(result1=result_text),
     )
     plt.close("all")
@@ -1018,6 +1034,7 @@ def plot_row_medians(
     data: np.ndarray,
     title: str,
     output_path: str,
+    **kwargs: Any,
 ) -> None:
     """
     Plot the per-row median for a 2-D pixel array.
@@ -1030,6 +1047,9 @@ def plot_row_medians(
         Plot title.
     output_path : str
         Destination file path.
+    **kwargs
+        Layout keywords forwarded to
+        :func:`._helpers._parse_plot_kwargs`.
 
     Raises
     ------
@@ -1048,6 +1068,11 @@ def plot_row_medians(
         f"StdDev: {np.std(row_medians):.2f}"
     )
 
+    figure, axes_extra, legend, grid, colorbar, overwrite, show, remaining = (
+        _parse_plot_kwargs(kwargs)
+    )
+    _warn_unused_kwargs(remaining, "plot_row_medians")
+
     datasets: list[dict[str, Any]] = [
         {
             "type":      "line",
@@ -1065,7 +1090,14 @@ def plot_row_medians(
             "title":  title,
             "xlabel": "Row Index",
             "ylabel": "Median Pixel Value",
+            **axes_extra,
         },
+        figure=figure or None,
+        legend=legend or None,
+        grid=grid or None,
+        colorbar=colorbar or None,
+        overwrite=overwrite,
+        show=show,
         text_boxes=_make_text_boxes(result1=result_text),
     )
     plt.close("all")

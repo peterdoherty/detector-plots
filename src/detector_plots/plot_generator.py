@@ -26,9 +26,9 @@ from matplotlib.ticker import (
 )
 from scipy.stats import norm
 
-logger = logging.getLogger(__name__)
+from .helpers import __version__  # noqa: F401 — single source in helpers.py
 
-__version__ = "1.3.0"
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------

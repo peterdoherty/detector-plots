@@ -2,6 +2,7 @@
 #  Smithsonian Astrophysical Observatory, Cambridge, MA, USA
 #  For conditions of distribution and use, see copyright notice in "copyright"
 
+from .helpers import __version__
 from .plot_generator import PlotGenerator
 from .plot_ptc import plot_ptc, plot_noise_vs_signal
 from .plot_variance import plot_variance_ratio, plot_variance_ratio_by_exposure
@@ -32,6 +33,7 @@ from .plot_stability import (
 )
 
 __all__ = [
+    "__version__",
     "PlotGenerator",
     "plot_ptc", "plot_noise_vs_signal",
     "plot_variance_ratio", "plot_variance_ratio_by_exposure",

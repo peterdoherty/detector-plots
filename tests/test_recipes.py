@@ -152,7 +152,7 @@ CASES: dict[str, tuple[Callable[..., None], dict[str, Any]]] = {
 
 
 def test_every_public_recipe_is_covered():
-    public = {n for n in dp.__all__ if n != "PlotGenerator"}
+    public = {n for n in dp.__all__ if n not in ("PlotGenerator", "__version__")}
     assert public == set(CASES), (
         f"missing tests: {sorted(public - set(CASES))}; "
         f"stale tests: {sorted(set(CASES) - public)}"
